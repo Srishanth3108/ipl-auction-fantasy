@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ipl-auction-backend
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false # Set this in the Render dashboard (MongoDB Atlas URI)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET
+        value: admin_setup_secret_2026
+      - key: CORS_ORIGIN
+        sync: false # Set this in the Render dashboard (Your Vercel URL)
